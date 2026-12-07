@@ -5,6 +5,7 @@ import siteConfig from "../../config/siteConfig";
 
 const Hero = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
 
   useEffect(() => {
   const handleScroll = () => {
@@ -31,11 +32,18 @@ const Hero = () => {
     <>
       <section className="relative h-screen flex items-center justify-center text-white overflow-hidden">
         <video
+          key={siteConfig.HERO_VIDEOS[activeVideoIndex]}
           className="absolute top-0 left-0 w-full h-full object-cover"
-          src={siteConfig.HERO_VIDEO}
+          src={siteConfig.HERO_VIDEOS[activeVideoIndex]}
           autoPlay
           muted
-          loop
+          playsInline
+          preload="metadata"
+          onEnded={() =>
+            setActiveVideoIndex(
+              (currentIndex) => (currentIndex + 1) % siteConfig.HERO_VIDEOS.length
+            )
+          }
         />
 
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-black/70 via-black/40 to-transparent z-10"></div>

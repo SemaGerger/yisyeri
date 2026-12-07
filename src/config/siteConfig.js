@@ -3,9 +3,9 @@ import logo1 from "../assets/logos/Yesil_isyeri_logo1.png";
 import logo2 from "../assets/logos/Yesil_isyeri_logo2.png";
 import whiteYazi from "../assets/images/logo_yazi3.png";
 import logo from "../assets/logos/Yesil_isyeri_logo.png";
+import cop31Logo from "../assets/logos/COP31-logo.webp";
 import tescil from "../assets/images/tescil.png";
 
-import heroVideo from "../assets/videos/yisyeriVideo.mp4";
 import basindabiz from "../assets/videos/basindabiz.mp4";
 import marsLojistikVideo from "../assets/videos/2026-255_Ruh-Mars_Lojstik_Uluslararasi_Tasimacilik.mp4";
 
@@ -16,6 +16,34 @@ import aboutImage3 from "../assets/images/about/Image3.jpg";
 
 
 import president from "../assets/images/HasanAkgun.png";
+
+const heroVideoContext = require.context("../assets/videos/hero", false, /\.mp4$/);
+const heroVideoFallbackOrder = ["./yisyeriVideo.mp4", "./cop31Video.mp4"];
+const heroVideos = heroVideoContext
+  .keys()
+  .sort((first, second) => {
+    const firstNumber = first.match(/^\.\/(\d+)[.) _-]/);
+    const secondNumber = second.match(/^\.\/(\d+)[.) _-]/);
+
+    if (firstNumber && secondNumber) {
+      return Number(firstNumber[1]) - Number(secondNumber[1]);
+    }
+    if (firstNumber) return -1;
+    if (secondNumber) return 1;
+
+    const firstFallbackIndex = heroVideoFallbackOrder.indexOf(first);
+    const secondFallbackIndex = heroVideoFallbackOrder.indexOf(second);
+    if (firstFallbackIndex !== -1 || secondFallbackIndex !== -1) {
+      if (firstFallbackIndex === -1) return 1;
+      if (secondFallbackIndex === -1) return -1;
+      return firstFallbackIndex - secondFallbackIndex;
+    }
+    return first.localeCompare(second);
+  })
+  .map(heroVideoContext);
+const heroVideo = heroVideoContext(
+  heroVideoContext.keys().find((videoPath) => videoPath.includes("yisyeriVideo.mp4"))
+);
 
 
 
@@ -37,6 +65,7 @@ const siteConfig = {
   // Navbar
   NAVLINKS: [
     { NAME: "Ana Sayfa", TO: "/" },
+    { NAME: "COP31", TO: "/cop31" },
     { NAME: "Başkan Hakkında", TO: "/baskan-hakkinda" },
     // { NAME: "Yeşil İşyeri", TO: "/isyerleri" },
     { NAME: "Hakkımızda", TO: "/hakkimizda" },
@@ -104,6 +133,7 @@ vergi ve harçlarda indirimlerle destekliyoruz.
 
   LOGO: logo,
   LOGO2: belediyeLogo,
+  COP31_LOGO: cop31Logo,
   SITE_LOGO: logo1,
   SITE_YAZISI: logo2,
   WHITE_TEXT: whiteYazi,
@@ -112,7 +142,7 @@ vergi ve harçlarda indirimlerle destekliyoruz.
   CTAURL: "https://ulakbel.bcekmece.bel.tr/WebBasvuru/yesilisyeri#/",
   CTA2TEXT: "Bücep Grubuna Katılın",
   CTA2URL: "https://bucep.peerbie.com/X1Ft8OUiiXb",
-  HERO_VIDEO: heroVideo,
+  HERO_VIDEOS: heroVideos,
 
   loading: "Yükleniyor...",
 

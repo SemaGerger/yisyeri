@@ -13,43 +13,29 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop Navbar */}
-      <div className="hidden xl:flex items-center space-x-10">
-        <nav className="flex flex-row items-center space-x-10">
+      <nav className="hidden xl:flex col-start-2 items-center justify-self-center gap-5 2xl:gap-6">
           {siteConfig.NAVLINKS.map((link) => (
             <Link
               key={link.TO}
               to={link.TO}
-              className="relative text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
+              className="relative text-base text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
             >
               {link.NAME}
             </Link>
           ))}
-        </nav>
-
-        {/* Belediye Logo */}
-        <a
-          href={siteConfig.BELEDIYE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center space-x-2"
-        >
-          <img
-            src={siteConfig.LOGO2}
-            alt={siteConfig.BELEDIYE_NAME}
-            className="h-12"
-          />
-        </a>
-      </div>
+      </nav>
 
       {/* Hamburger */}
-      <div className="xl:hidden flex items-center">
+      <div className="xl:hidden col-start-3 flex items-center justify-self-end">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={isMobileMenuOpen}
           className="text-gray-700 focus:outline-none"
         >
           {isMobileMenuOpen ? (
             <svg
-              className="w-6 h-6"
+              className="w-7 h-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -63,7 +49,7 @@ const Navbar = () => {
             </svg>
           ) : (
             <svg
-              className="w-6 h-6"
+              className="w-7 h-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -88,7 +74,7 @@ const Navbar = () => {
                 key={link.TO}
                 to={link.TO}
                 onClick={handleLinkClick}
-                className="text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
+                className="text-base text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
               >
                 {link.NAME}
               </Link>
@@ -108,6 +94,11 @@ const Navbar = () => {
             {siteConfig.CTATEXT}
           </a>
 
+          <img
+            src={siteConfig.COP31_LOGO}
+            alt="COP31 Türkiye Antalya"
+            className="h-12 w-auto max-w-full object-contain self-center"
+          />
 
           {/* Belediye Logo */}
           <div className="flex justify-center w-full pt-4 border-t border-gray-100">

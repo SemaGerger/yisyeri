@@ -4,6 +4,7 @@ import PartnersPage from "./pages/partners/PartnersPage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import AboutPresident from "./pages/AboutPresident";
+import Cop31 from "./pages/Cop31";
 import Logomuz from "./pages/Logomuz";
 import PartnerDetailsPage from "./pages/partners/PartnerDetailsPage";
 import TestPage from "./test/TestPage";
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
 
       <Route path="/" element={<Home />} />
+      <Route path="/cop31" element={<Cop31 />} />
         <Route path="/baskan-hakkinda" element={<AboutPresident />} />
          <Route path="/baskan" element={<AboutPresident />} />
 
