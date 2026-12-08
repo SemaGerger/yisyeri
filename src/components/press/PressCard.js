@@ -5,35 +5,34 @@ const PressCard = ({ name, image, video, onClick, className = "" }) => {
   const isValidSrc = video && video.trim() !== "";
 
   return (
-    <div
-      className={`bg-white shadow-md rounded-lg overflow-hidden cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1 duration-300 flex flex-col h-full ${className}`}
+    <button
+      type="button"
+      aria-label={`${name}: videoyu oynat`}
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-lg bg-white text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 ${className}`}
       onClick={onClick}
     >
-      {/* Video varsa */}
-      {isValidSrc ? (
-        <div className="relative w-full aspect-video bg-black overflow-hidden">
-          <video
-            src={video}
-            className="w-full h-full object-cover"
-            muted
-            playsInline
-          />
+      <span className="relative block aspect-video w-full overflow-hidden bg-black">
+        {isValidSrc ? (
           <MiniPreviewVideo src={video} previewTime={5000} />
-        </div>
-      ) : image ? (
-        <img src={image} alt={name} className="w-full aspect-video object-cover" />
-      ) : (
-        <div className="w-full aspect-video bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center text-gray-500">
-          <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </div>
+        ) : image ? (
+          <img src={image} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <span className="absolute inset-0 bg-gradient-to-br from-blue-100 to-purple-100" />
+        )}
+        <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-blue-700 shadow-sm transition-transform group-hover:scale-110">
+            <svg className="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.24-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+            </svg>
+          </span>
+        </span>
+      </span>
+      {name && (
+        <span className="block w-full p-4 text-base font-medium text-emerald-900">
+          {name}
+        </span>
       )}
-    </div>
+    </button>
   );
 };
 

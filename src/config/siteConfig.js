@@ -53,14 +53,46 @@ const siteConfig = {
 
   
   PRESS_DATA: [
-    { id: 1, title: "Show", video: basindabiz },
-    { id: 2, title: "yesilisyeri", video: heroVideo },
+    { id: 1, title: "Show Haber", video: basindabiz },
+    { id: 2, title: "Yeşil İşyeri", video: heroVideo },
     { id: 3, title: "Mars Lojistik Uluslararası Taşımacılık", video: marsLojistikVideo },
   ],
   PRESS_DATA_APP: {
-    TITLE: "Basında Biz",
+    TITLE: "Basında Yeşil İşyeri",
     SUBTITLE: "Basında Yeşil İşyeri ile ilgili çıkan haberler",
   },
+  PRESS_LINKS: [
+    {
+      id: 1,
+      title: "ANKA Haber",
+      url: "https://ankahaber.net/haber/buyukcekmece-belediyesi-cop31-de-yesil-isyeri-projesi-ni-tanitti-63637406",
+    },
+    {
+      id: 2,
+      title: "İhlas Haber Ajansı",
+      url: "https://www.iha.com.tr/istanbul-haberleri/buyukcekmece-belediyesi-cop31de-yesil-isyeri-projesini-tanitti-517036611",
+    },
+    {
+      id: 3,
+      title: "DikGAZETE",
+      url: "https://www.dikgazete.com/haber/buyukcekmece-belediyesi-cop31-de-yesil-isyeri-projesi-ni-tanitti-1031854.html",
+    },
+    {
+      id: 4,
+      title: "Aksiyon",
+      url: "https://www.aksiyon.com.tr/buyukcekmece-den-cop31-e-yerelden-ulusala-tasinan-yesil-isyeri-modeli-395889/amp",
+    },
+    {
+      id: 5,
+      title: "Nirvana Haber",
+      url: "https://nirvanahaber.com/haber/buyukcekmece-den-dunyaya-yesil-isyeri-projesi-iklim-krizine-karsi-umut-oluyor",
+    },
+    {
+      id: 6,
+      title: "Toplumsal",
+      url: "https://www.toplumsal.com.tr/haber/buyukcekmece-nin-yesil-isyeri-projesi-cop31-de-tanitildi_34547/",
+    },
+  ],
 
   // Navbar
   NAVLINKS: [

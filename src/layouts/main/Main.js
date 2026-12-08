@@ -20,7 +20,7 @@ const Main = () => {
           <h1 className="select-none text-5xl lg:text-8xl font- text-emerald-200 absolute inset-0 flex items-center justify-center opacity-40">
             {siteConfig.SITE_DESCRIPTION_2}
           </h1>
-          <h1 className=" text-2xl lg:text-5xl font-bold text-emerald-900 relative z-10">
+          <h1 className="inline-block p-2 text-2xl lg:text-5xl font-bold text-emerald-900 relative z-10">
             {siteConfig.SITE_DESCRIPTION_2}
           </h1>
         </div>
@@ -29,9 +29,9 @@ const Main = () => {
 
 
       {/* Haberler*/}
-      <section className=" lg:pt-8">
+      <div className="lg:pt-8">
         <PressSection />
-      </section>
+      </div>
 
 
     </main>

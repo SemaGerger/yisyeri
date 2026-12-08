@@ -67,7 +67,7 @@ const Cop31 = () => {
           <img src={tulipImage} alt="" aria-hidden="true" className="cop31-pattern cop31-pattern-left" />
           <img src={patternImage} alt="" aria-hidden="true" className="cop31-pattern cop31-pattern-right" />
           <div className="cop31-content">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
               <div className="max-w-2xl py-2 text-left lg:py-6">
                 <header className="mb-8">
                   <img
@@ -76,32 +76,61 @@ const Cop31 = () => {
                     className="mb-5 h-16 w-auto object-contain sm:h-20"
                   />
                   <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                    COP31 ve iklim eylemi
+                    Büyükçekmece’den Dünya Sahnesine:
+                    <br />
+                    COP31 Kürsüsünde “Yeşil İşyeri” Projemizi Anlattık!
                   </h1>
-                  <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    İklim değişikliğiyle mücadelede ortak hedefler ve yerel adımlar.
-                  </p>
                 </header>
 
-                <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-                  Küresel hedeflerden yerel dönüşüme
-                </h2>
                 <p className="mt-4 leading-relaxed text-slate-700">
-                  COP31, iklim değişikliğiyle mücadele ve sürdürülebilir bir gelecek
-                  için uluslararası iş birliğinin ele alındığı önemli bir buluşmadır.
-                  Bu galeride COP31 ile ilgili etkinliklerden fotoğrafları
-                  inceleyebilirsiniz.
+                  Küresel ısınma ve iklim değişikliğine karşı kalıcı çözüm yollarının
+                  arandığı Birleşmiş Milletler İklim Değişikliği Konferansı’nda
+                  (COP31), Büyükçekmece’de hayata geçirdiğimiz ve yerelde büyük
+                  başarı yakalayan <strong>Yeşil İşyeri</strong> projemizi tüm dünyaya
+                  tanıttık. 2023 yılında{" "}
+                  <strong>“Mikro verimlilik, makro kentsel dirençlilik”</strong>{" "}
+                  vizyonuyla başlattığımız bu dönüşüm hareketini, dünyanın dört bir
+                  yanından gelen karar vericiler, çevre uzmanları ve politika
+                  yapıcılarla paylaşmanın gururunu yaşıyoruz.
                 </p>
 
                 <div className="mt-7 border-l-4 border-green-600 pl-5">
-                  <h3 className="text-lg font-semibold text-slate-900">
-                    İklim eylemi yerelde başlar
-                  </h3>
+                  <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+                    İklim Mücadelesinde Yerel Yönetimlerin ve Esnafın Gücü
+                  </h2>
                   <p className="mt-2 leading-relaxed text-slate-700">
-                    Enerji ve su tasarrufu, atıkların azaltılması ve yeşil alanların
-                    korunması gibi uygulamalar, daha sürdürülebilir kentlere katkı
-                    sağlar. Yeşil İşyeri projesi de işyerlerinde çevreye duyarlı
-                    uygulamaların yaygınlaşmasını destekler.
+                    Küresel emisyonların büyük bölümünün yoğun nüfuslu şehirlerden
+                    kaynaklandığı bilinciyle, COP31’deki sunumumuzda iklim krizinin
+                    yalnızca ulusal politikalarla çözülemeyeceğini; yerel yönetimlerin
+                    ve esnafın geliştirdiği somut modellerin kritik bir kaldıraç rolü
+                    üstlendiğini vurguladık.
+                  </p>
+                </div>
+
+                <div className="mt-7 border-l-4 border-green-600 pl-5">
+                  <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+                    “Mikro Verimlilik, Makro Kentsel Dirençlilik”
+                  </h2>
+                  <p className="mt-2 leading-relaxed text-slate-700">
+                    Zirvede büyük ilgi gören projemizin felsefesini{" "}
+                    <strong>“mikro verimlilik, makro kentsel dirençlilik”</strong>{" "}
+                    ilkesiyle özetledik. Tekil işletmelerde sağlanan küçük
+                    tasarrufların bütünde şehri iklim krizlerine ve enerji
+                    darboğazlarına karşı dirençli kıldığını, ticaretin yoğun olduğu
+                    bu alanların karbon ayak izini hızla küçülttüğünü uzmanlarla
+                    paylaştık.
+                  </p>
+                </div>
+
+                <div className="mt-7 border-l-4 border-green-600 pl-5">
+                  <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+                    Yeşil Dönüşüme Davet
+                  </h2>
+                  <p className="mt-2 leading-relaxed text-slate-700">
+                    Büyükçekmece’de yaktığımız bu yeşil meşalenin Türkiye genelindeki
+                    yerel yönetimlere örnek olmasını hedefliyoruz. Sürdürülebilir bir
+                    gelecek için tüm esnafımızı sitemizdeki rehberleri inceleyerek{" "}
+                    <strong>Yeşil İşyeri</strong> ailesine katılmaya davet ediyoruz.
                   </p>
                 </div>
               </div>

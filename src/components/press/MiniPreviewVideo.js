@@ -38,7 +38,8 @@ const MiniPreviewVideo = ({ src, previewTime = 5000 }) => {
     <video
       ref={videoRef}
       src={src}
-      className="absolute w-full h-full object-cover top-0 left-0 rounded-lg pointer-events-none"
+      className="absolute w-full h-full object-cover top-0 left-0 pointer-events-none"
+      aria-hidden="true"
       muted
       autoPlay
       playsInline

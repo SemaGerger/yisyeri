@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import SectionTitle from "../../components/section/SectionTitle";
 import siteConfig from "../../config/siteConfig";
 import PressCard from "./PressCard";
+import PressLinksSection from "./PressLinksSection";
 import ModalVideo from "./ModalVideo";
 
 const PressSection = () => {
@@ -19,7 +20,7 @@ const PressSection = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-2 bg-gray-50">
+    <section id="basinda-yesil-isyeri" aria-label={siteConfig.PRESS_DATA_APP.TITLE} className="flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-2 bg-gray-50">
       <SectionTitle
         title={siteConfig.PRESS_DATA_APP.TITLE}
         subtitle={siteConfig.PRESS_DATA_APP.SUBTITLE}
@@ -37,12 +38,13 @@ const PressSection = () => {
             />
           ))}
         </div>
+        <PressLinksSection />
       </div>
 
       {modalOpen && selectedVideo && (
         <ModalVideo src={selectedVideo} onClose={handleClose} />
       )}
-    </div>
+    </section>
   );
 };
 

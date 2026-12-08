@@ -1,7 +1,14 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import siteConfig from "../../../config/siteConfig";
+
+const getNavLinkClassName = ({ isActive }) =>
+  `relative border-b-2 py-1 text-lg font-medium whitespace-nowrap transition-colors duration-300 ${
+    isActive
+      ? "border-green-600 text-green-700"
+      : "border-transparent text-gray-700 hover:border-green-300 hover:text-green-700"
+  }`;
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,13 +22,14 @@ const Navbar = () => {
       {/* Desktop Navbar */}
       <nav className="hidden xl:flex col-start-2 items-center justify-self-center gap-5 2xl:gap-6">
           {siteConfig.NAVLINKS.map((link) => (
-            <Link
+            <NavLink
               key={link.TO}
               to={link.TO}
-              className="relative text-base text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
+              end={link.TO === "/"}
+              className={getNavLinkClassName}
             >
               {link.NAME}
-            </Link>
+            </NavLink>
           ))}
       </nav>
 
@@ -70,14 +78,15 @@ const Navbar = () => {
         <div className="absolute top-full left-0 w-full bg-white shadow-lg px-6 py-6 flex flex-col items-start space-y-4 xl:hidden animate-fadeIn z-40">
           <nav className="flex flex-col space-y-4 items-start pl-4 w-full">
             {siteConfig.NAVLINKS.map((link) => (
-              <Link
+              <NavLink
                 key={link.TO}
                 to={link.TO}
+                end={link.TO === "/"}
                 onClick={handleLinkClick}
-                className="text-base text-gray font-medium whitespace-nowrap duration-300 hover:shadow-lg"
+                className={getNavLinkClassName}
               >
                 {link.NAME}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
